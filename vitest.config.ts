@@ -30,6 +30,9 @@ const COVERAGE_SHARD = process.argv.some((argument) =>
   argument.startsWith("--shard="),
 );
 // Keep local and CI concurrency bounded by the runner rather than command locks.
+// The machine-wide VITEST_MAX_WORKERS cap (~/.zshenv) would override this config,
+// including the serial process-boundary lane, so this repo opts out of it.
+delete process.env.VITEST_MAX_WORKERS;
 const MAX_TEST_WORKERS = Math.min(2, availableParallelism());
 
 const TEST_PROJECTS = [...SOURCE_TEST_PROJECTS, ...BUILT_TEST_PROJECTS];
